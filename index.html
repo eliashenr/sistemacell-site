@@ -7,7 +7,7 @@
 <link rel="icon" type="image/png" sizes="32x32" href="marca/favicon-32.png">
 <link rel="apple-touch-icon" href="marca/apple-touch-icon.png">
 <meta name="claude:viewport-fit-sides" content="cover">
-<meta name="description" content="Sistema de gestão para assistência técnica de celular: ordens de serviço, PDV, estoque, caixa, relatórios, ponto da equipe e aviso no celular do dono.">
+<meta name="description" content="Sistema de gestão para assistência técnica de celular: ordens de serviço, peças, vendas e caixa num sistema só, com cada etapa do reparo acompanhada.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Geist:wght@400..700&family=Geist+Mono:wght@400..600&display=swap">
@@ -128,6 +128,11 @@ p { margin: 0; }
 .btn[disabled] { opacity: 0.45; cursor: not-allowed; transform: none; }
 
 .secao { padding-block: clamp(64px, 8vw, 112px); border-top: 1px solid var(--line); }
+.jornada { list-style: none; counter-reset: passo; margin: 28px 0 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; }
+.jornada li { counter-increment: passo; background: var(--bg-2); border: 1px solid var(--line); border-radius: 12px; padding: 14px; font-size: 13.5px; color: var(--fg-2); display: grid; gap: 4px; align-content: start; }
+.jornada li::before { content: counter(passo); font-family: var(--f-mono); color: var(--accent-2); font-size: 12px; }
+.jornada li b { color: var(--fg); font-size: 14.5px; }
+@media (max-width: 860px) { .jornada { grid-template-columns: minmax(0, 1fr); } }
 .secao-cab { display: grid; gap: 14px; max-width: 46rem; margin-bottom: clamp(28px, 4vw, 48px); }
 
 /* ── Topo ─────────────────────────────────────────────── */
@@ -383,6 +388,10 @@ svg.grafico { width: 100%; height: auto; display: block; }
 @media (max-width: 860px) { .origem { grid-template-columns: minmax(0, 1fr); } }
 
 /* ── Planos ───────────────────────────────────────────── */
+.lista-check, .lista-nao { list-style: none; padding: 0; margin: 4px 0 0; display: grid; gap: 8px; font-size: 14.5px; color: var(--fg-2); }
+.lista-check li, .lista-nao li { display: grid; grid-template-columns: 18px minmax(0, 1fr); gap: 6px; }
+.lista-check li::before { content: "✓"; color: var(--ok); font-weight: 700; }
+.lista-nao li::before { content: "–"; color: var(--fg-3); font-weight: 700; }
 .planos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; max-width: 900px; }
 @media (max-width: 700px) { .planos { grid-template-columns: minmax(0, 1fr); } }
 .plano { background: var(--panel); border: 1px solid var(--line-2); border-radius: 16px; padding: 24px; display: grid; gap: 16px; align-content: start; }
@@ -431,10 +440,10 @@ details p { padding-bottom: 16px; color: var(--fg-2); font-size: 15px; max-width
       <a href="#demo">Ver funcionando</a>
       <a href="#modulos">Módulos</a>
       <a href="#dono">Para o dono</a>
-      <a href="#planos">Planos</a>
+      <a href="#conhecer">Antes de contratar</a>
       <a href="#perguntas">Perguntas</a>
     </nav>
-    <a class="btn btn-pri btn-peq" href="#contato">Agendar demonstração</a>
+    <a class="btn btn-pri btn-peq" data-contato hidden href="#contato">Agendar demonstração</a>
   </div>
 </header>
 
@@ -444,14 +453,14 @@ details p { padding-bottom: 16px; color: var(--fg-2); font-size: 15px; max-width
     <div class="wrap hero-grid">
       <div class="hero-texto">
         <p class="eyebrow">Gestão para assistência técnica de celular</p>
-        <h1>Sua equipe agiliza no balcão. <em>Você fica tranquilo</em> de onde estiver.</h1>
-        <p class="lead">Ordens de serviço, PDV, estoque, caixa e relatórios num sistema só. E a cada OS aberta, um aviso chega no seu celular.</p>
+        <h1>Saiba o que acontece na sua assistência, <em>do aparelho recebido ao pagamento.</em></h1>
+        <p class="lead">Organize ordens de serviço, peças, vendas e caixa em um só sistema. Acompanhe cada etapa do reparo e tenha mais clareza sobre a rotina da sua loja.</p>
         <div class="ctas">
-          <a class="btn btn-pri" href="#demo">Ver o sistema funcionando</a>
-          <a class="btn btn-sec" href="#contato">Agendar uma demonstração</a>
+          <a class="btn btn-pri" data-contato hidden href="#contato">Agendar demonstração</a>
+          <a class="btn btn-sec" href="#demo">Ver como funciona</a>
         </div>
+        <p class="muted" data-contato hidden style="font-size:14px;margin-top:-8px">Uma conversa de 15 minutos para conhecer o sistema e tirar suas dúvidas.</p>
         <ul class="hero-fatos">
-          <li>14 dias grátis, sem cartão</li>
           <li>Sem instalar nada</li>
           <li>Funciona no navegador</li>
           <li>Feito dentro de uma assistência</li>
@@ -463,7 +472,7 @@ details p { padding-bottom: 16px; color: var(--fg-2); font-size: 15px; max-width
           <div class="janela-barra">
             <span class="bolinhas" aria-hidden="true"><i></i><i></i><i></i></span>
             <span class="janela-titulo">Consertos</span>
-            <span class="etiqueta">exemplo</span>
+            <span class="etiqueta">tela ilustrativa</span>
           </div>
           <div class="mini-quadro">
             <div class="mini-col" style="--cor: var(--st-orcamento)">
@@ -512,22 +521,35 @@ Aberta por Ana<time>14:12</time></div>
   </section>
 
   <!-- ── Fatos ── -->
-  <div class="fatos">
+  <section class="secao" id="rotina">
     <div class="wrap">
-      <div class="fato"><b>184</b><span>testes automáticos rodam a cada atualização</span></div>
-      <div class="fato"><b>15 min</b><span>de intervalo do vigia que avisa se o sistema cair</span></div>
-      <div class="fato"><b>Auditoria</b><span>de toda alteração: quem, o quê e quando</span></div>
-      <div class="fato"><b>Balcão real</b><span>cada tela nasceu de um problema da loja</span></div>
+      <div class="secao-cab">
+        <p class="eyebrow">O dia a dia da assistência</p>
+        <h2>Quatro perguntas que o sistema responde na hora.</h2>
+      </div>
+      <div class="grade-2">
+        <div class="item"><span class="mono">ORDENS DE SERVIÇO</span><h3>Onde está cada aparelho?</h3><p>Cada OS fica numa etapa do quadro — orçamento, aguardando aprovação, em conserto, aguardando peça, pronto, entregue — com o histórico de quem mudou e quando.</p></div>
+        <div class="item"><span class="mono">PEÇAS E ESTOQUE</span><h3>Que peça foi usada?</h3><p>A peça é vinculada à OS e sai do estoque na hora. Fica registrado em qual conserto ela entrou e por quanto foi cobrada.</p></div>
+        <div class="item"><span class="mono">RECEBIMENTOS</span><h3>O que já foi recebido?</h3><p>Sinal, parcela e restante, em Pix, cartão ou dinheiro. O que ficou devendo aparece em "A receber", sem conta de cabeça.</p></div>
+        <div class="item"><span class="mono">CAIXA E RELATÓRIOS</span><h3>Como foi o movimento da loja?</h3><p>Vendas, consertos entregues, caixa do dia com conferência e relatórios do mês num só lugar.</p></div>
+      </div>
+      <ol class="jornada">
+        <li><b>Receber o aparelho</b>Abre a OS com aparelho, defeito e acessórios.</li>
+        <li><b>Acompanhar a OS</b>Move de etapa no quadro; o cliente pode acompanhar por um link.</li>
+        <li><b>Vincular a peça</b>A peça usada sai do estoque e entra no valor do conserto.</li>
+        <li><b>Registrar o recebimento</b>Pagamento parcial ou total, com troco.</li>
+        <li><b>Consultar a operação</b>Caixa, relatórios e histórico de cada OS.</li>
+      </ol>
     </div>
-  </div>
+  </section>
 
   <!-- ── Demonstrações ── -->
   <section class="secao" id="demo">
     <div class="wrap">
       <div class="secao-cab">
         <p class="eyebrow">Veja funcionando</p>
-        <h2>Uma amostra das telas, com dados de exemplo. Pode clicar.</h2>
-        <p class="lead">Arraste uma OS, faça uma venda com troco, feche o caixa às cegas e bata o ponto. Tudo aqui se comporta como no sistema.</p>
+        <h2>Uma amostra ilustrativa das telas. Pode clicar.</h2>
+        <p class="lead">Arraste uma OS, faça uma venda com troco, feche o caixa às cegas e registre as horas da equipe. Telas ilustrativas, montadas para esta página com dados fictícios.</p>
       </div>
 
       <div class="abas" role="tablist" aria-label="Demonstrações">
@@ -542,7 +564,7 @@ Aberta por Ana<time>14:12</time></div>
         <div class="janela-barra">
           <span class="bolinhas" aria-hidden="true"><i></i><i></i><i></i></span>
           <span class="janela-titulo" id="demo-titulo">Sistema Cell · Consertos</span>
-          <span class="etiqueta">dados de exemplo</span>
+          <span class="etiqueta">tela ilustrativa</span>
         </div>
         <div class="janela-corpo">
 
@@ -735,7 +757,7 @@ Aberta por Ana<time>14:12</time></div>
         <div class="modulo-nome"><span class="mono">08:58 · 18:04</span><h3>Equipe e controle</h3></div>
         <ul>
           <li><b>Usuários com papéis</b>Administrador e operador; o operador não vê relatórios nem configurações.</li>
-          <li><b>Registro de ponto</b>Entrada, almoço e saída, com o mês de cada pessoa.</li>
+          <li><b>Registro de horas (controle interno)</b>Entrada, almoço e saída, com o mês de cada pessoa. Não é ponto eletrônico legal.</li>
           <li><b>Auditoria</b>Toda alteração registrada, inclusive o que foi tentado e recusado.</li>
           <li><b>Backup completo</b>Uma cópia de todos os dados em um clique.</li>
         </ul>
@@ -752,10 +774,10 @@ Aberta por Ana<time>14:12</time></div>
         <p class="lead">O sistema foi pensado para quem não pode ficar o dia todo no balcão e precisa saber o que está acontecendo.</p>
       </div>
       <div class="grade-2">
-        <div class="item"><span class="mono">TELEGRAM · NA HORA</span><h3>Aviso a cada OS aberta</h3><p>Número, aparelho, problema, orçamento e quem abriu, com um botão que leva direto à OS. Grátis, pelo Telegram.</p></div>
-        <div class="item"><span class="mono">TELEGRAM · 9H</span><h3>Resumo das OS paradas</h3><p>Toda manhã: quantas OS estão em cada etapa e quais estão paradas há mais de um dia. Nenhum aparelho esquecido na prateleira.</p></div>
+        <div class="item"><span class="mono">TELEGRAM · NA HORA</span><h3>Aviso a cada OS aberta</h3><p>Número, aparelho, problema, orçamento e quem abriu, com um botão que leva direto à OS. Pelo Telegram, depois de configurado.</p></div>
+        <div class="item"><span class="mono">TELEGRAM · 9H</span><h3>Resumo das OS paradas</h3><p>Toda manhã: quantas OS estão em cada etapa e quais estão paradas há mais de um dia. Também pelo Telegram, quando configurado.</p></div>
         <div class="item"><span class="mono">CAIXA · ÀS CEGAS</span><h3>Fechamento sem ajeitar a conta</h3><p>Quem fecha conta o dinheiro antes de ver o esperado. A diferença aparece como foi, e fica registrado quem fechou.</p></div>
-        <div class="item"><span class="mono">AUDITORIA · PONTO</span><h3>Quem fez o quê, e quando</h3><p>Cada alteração no sistema fica registrada, e o ponto mostra os dias e as horas de cada pessoa da equipe.</p></div>
+        <div class="item"><span class="mono">AUDITORIA</span><h3>Quem fez o quê, e quando</h3><p>Cada alteração no sistema fica registrada com a pessoa, a data e a hora.</p></div>
       </div>
     </div>
   </section>
@@ -768,7 +790,7 @@ Aberta por Ana<time>14:12</time></div>
         <h2>O que protege o seu dinheiro e os seus dados.</h2>
       </div>
       <div class="grade-3">
-        <div class="item"><span class="cifra">184</span><h3>testes a cada atualização</h3><p>Vendas, caixa, estoque e OS são testados num banco de verdade a cada atualização do sistema.</p></div>
+        <div class="item"><span class="cifra">Histórico</span><h3>de cada OS</h3><p>Toda mudança de etapa fica registrada com data, hora e quem mexeu.</p></div>
         <div class="item"><span class="cifra">2 cliques</span><h3>não viram 2 vendas</h3><p>Travas contra clique duplo: a venda não duplica, o estoque não fica negativo, o caixa não abre duas vezes.</p></div>
         <div class="item"><span class="cifra">15 min</span><h3>de olho no sistema</h3><p>No horário da loja, um vigia independente confere se o sistema está no ar e avisa quando cai e quando volta.</p></div>
         <div class="item"><span class="cifra">2 h</span><h3>de sessão sem uso</h3><p>Computador esquecido aberto sai sozinho. Funcionário novo entra com senha provisória e troca no primeiro acesso.</p></div>
@@ -794,42 +816,40 @@ Aberta por Ana<time>14:12</time></div>
     </div>
   </section>
 
-  <!-- ── Planos ── -->
-  <section class="secao" id="planos">
+  <!-- ── Antes de contratar ── -->
+  <section class="secao" id="conhecer">
     <div class="wrap">
       <div class="secao-cab">
-        <p class="eyebrow">Planos · valores de lançamento</p>
-        <h2>Um preço por loja. Sem taxa de instalação.</h2>
-        <p class="lead">Teste grátis por 14 dias, sem cartão. Só paga se decidir ficar.</p>
+        <p class="eyebrow">Antes de contratar</p>
+        <h2>Conheça o Sistema Cell antes de contratar.</h2>
+        <p class="lead">Veja o sistema funcionando, conte como sua assistência trabalha e tire suas dúvidas sobre a implantação.</p>
       </div>
-      <div class="planos">
-        <div class="plano">
-          <div class="plano-topo"><h3>Essencial</h3></div>
-          <div class="preco"><b>R$ 59</b><span>/mês</span></div>
-          <ul>
-            <li>Ordens de serviço com quadro de etapas, garantia e impressão</li>
-            <li>PDV com pagamento dividido e cupom</li>
-            <li>Estoque, pedidos de compra e fornecedores</li>
-            <li>Caixa com conferência às cegas</li>
-            <li>Até 3 usuários</li>
+      <div class="grade-2">
+        <div class="item">
+          <span class="mono">O QUE O SISTEMA FAZ HOJE</span>
+          <ul class="lista-check">
+            <li>Ordens de serviço por etapas, com histórico, garantia e impressão</li>
+            <li>Peças vinculadas à OS e controle de estoque</li>
+            <li>Pagamentos parciais e em mais de uma forma na OS</li>
+            <li>PDV, caixa e relatórios</li>
+            <li>Importação de produtos e clientes pela planilha padrão</li>
+            <li>Link para o cliente acompanhar o conserto</li>
+            <li>Mensagem pronta para enviar pelo WhatsApp da loja</li>
+            <li>Avisos no Telegram, quando configurados</li>
           </ul>
-          <a class="btn btn-sec" href="#contato">Quero o Essencial</a>
         </div>
-        <div class="plano destaque">
-          <div class="plano-topo"><h3>Completo</h3><span class="selo">recomendado</span></div>
-          <div class="preco"><b>R$ 99</b><span>/mês</span></div>
-          <ul>
-            <li>Tudo do Essencial</li>
-            <li>Relatórios: DRE, funil do reparo, faltas, comissão</li>
-            <li>Avisos no Telegram: OS nova e resumo das 9h</li>
-            <li>Registro de ponto da equipe</li>
-            <li>Auditoria completa</li>
-            <li>Usuários sem limite</li>
+        <div class="item">
+          <span class="mono">O QUE AINDA NÃO FAZ</span>
+          <ul class="lista-nao">
+            <li>Não emite nota fiscal (NF-e, NFC-e ou NFS-e)</li>
+            <li>Não envia WhatsApp automático: a mensagem sai pelo WhatsApp da própria loja</li>
+            <li>Não funciona sem internet</li>
+            <li>A planilha padrão não é migração completa de outro sistema</li>
+            <li>A oferta inicial é para uma loja; várias lojas na mesma conta ainda não</li>
+            <li>O registro de horas é controle interno, não ponto eletrônico legal</li>
           </ul>
-          <a class="btn btn-pri" href="#contato">Quero o Completo</a>
         </div>
       </div>
-      <p class="plano-nota">Tem mais de uma loja? Fale com a gente. Nota fiscal (NFC-e e NFS-e) ainda não está disponível: está prevista e vai entrar como adicional.</p>
     </div>
   </section>
 
@@ -844,24 +864,26 @@ Aberta por Ana<time>14:12</time></div>
         <details><summary>Preciso instalar alguma coisa?</summary><p>Não. O sistema roda no navegador do computador da loja. No celular, dá para consultar OS, vendas e relatórios.</p></details>
         <details><summary>Funciona em computador simples?</summary><p>Sim. Em máquinas mais modestas, o sistema entra sozinho num modo leve: os efeitos param de animar e nada some da tela.</p></details>
         <details><summary>Emite nota fiscal?</summary><p>Ainda não. Hoje o sistema imprime a OS e o cupom não fiscal. A emissão de NFC-e e NFS-e está prevista.</p></details>
-        <details><summary>Como acompanho a loja de longe?</summary><p>Pelo Telegram, com um aviso a cada OS aberta e um resumo às 9h das OS paradas. No sistema, a auditoria e o ponto mostram o que a equipe fez.</p></details>
+        <details><summary>Como acompanho a loja de longe?</summary><p>Pelo Telegram, depois de configurado: um aviso a cada OS aberta e um resumo às 9h das OS paradas. No sistema, a auditoria mostra o que a equipe fez.</p></details>
         <details><summary>Meus dados ficam seguros?</summary><p>Ficam num banco de dados gerenciado na nuvem, com conexão criptografada. Você baixa um backup completo quando quiser, e cada acesso fica registrado.</p></details>
+        <details><summary>Dá para trazer meus produtos e clientes?</summary><p>Sim, pela planilha padrão (CSV), com a lista de erros de cada linha antes de gravar. Isso não é uma migração completa de outro sistema: bases mais complexas precisam ser avaliadas antes.</p></details>
+        <details><summary>Manda WhatsApp para o cliente sozinho?</summary><p>Não. O sistema monta a mensagem com o link de acompanhamento da OS, e ela é enviada pelo WhatsApp da própria loja.</p></details>
         <details><summary>E se a internet da loja cair?</summary><p>O sistema precisa de internet. Se a conexão da loja cair, dá para continuar usando pelo roteador do celular até ela voltar.</p></details>
       </div>
     </div>
   </section>
 
   <!-- ── Contato ── -->
-  <section class="secao" id="contato">
+  <section class="secao" id="contato" data-contato hidden>
     <div class="wrap">
       <div class="contato">
         <div style="display:grid;gap:14px">
           <p class="eyebrow">Demonstração</p>
-          <h2>Quer ver o sistema com a sua loja?</h2>
-          <p class="lead">Numa conversa de 15 minutos a gente mostra o sistema funcionando e tira as dúvidas da sua equipe.</p>
+          <h2>Agende uma demonstração.</h2>
+          <p class="lead">Uma conversa de 15 minutos para conhecer o sistema, contar como sua assistência trabalha e tirar suas dúvidas.</p>
         </div>
         <div class="contato-acoes" id="contato-acoes">
-          <a class="btn btn-pri" id="whats-link" href="#contato" target="_blank" rel="noopener">Chamar no WhatsApp</a>
+          <a class="btn btn-pri" id="whats-link" data-contato href="#contato" target="_blank" rel="noopener">Agendar demonstração</a>
           <span class="numero" id="whats-numero"></span>
           <button class="btn btn-sec btn-peq" type="button" id="copiar">Copiar número</button>
           <span class="muted" id="copiado" aria-live="polite" style="font-size:13px"></span>
@@ -880,7 +902,10 @@ Aberta por Ana<time>14:12</time></div>
 
 <script>
 // Contato comercial: preencha antes de publicar (só números, com 55 e DDD).
-const CONTATO = { whatsapp: '', mensagem: 'Olá! Quero conhecer o Sistema Cell.' };
+const CONTATO = {
+  whatsapp: '',
+  mensagem: 'Olá! Tenho uma assistência técnica e quero conhecer o Sistema Cell. Gostaria de agendar uma demonstração.',
+};
 
 const brl = (v) => v.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
 const $ = (s, el = document) => el.querySelector(s);
@@ -1285,15 +1310,18 @@ atualizarPonto();
   const link = $('#whats-link');
   const span = $('#whats-numero');
   const copiar = $('#copiar');
-  if (!numero) {
-    link.removeAttribute('target');
-    link.textContent = 'Contato comercial em breve';
-    link.classList.replace('btn-pri', 'btn-sec');
-    span.hidden = true;
-    copiar.hidden = true;
-    return;
-  }
-  link.href = `https://wa.me/${numero}?text=${encodeURIComponent(CONTATO.mensagem)}`;
+  // Sem o número comercial, os botões e a seção de contato ficam escondidos:
+  // nenhum botão sem destino.
+  if (!numero) return;
+  const destino = `https://wa.me/${numero}?text=${encodeURIComponent(CONTATO.mensagem)}`;
+  document.querySelectorAll('[data-contato]').forEach((el) => {
+    el.hidden = false;
+    if (el.tagName === 'A') {
+      el.href = destino;
+      el.target = '_blank';
+      el.rel = 'noopener';
+    }
+  });
   const local = numero.replace(/^55/, '');
   span.textContent = local.length === 11 ? `(${local.slice(0, 2)}) ${local.slice(2, 7)}-${local.slice(7)}` : numero;
   copiar.addEventListener('click', async () => {
