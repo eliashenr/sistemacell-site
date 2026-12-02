@@ -424,11 +424,107 @@ details p { padding-bottom: 16px; color: var(--fg-2); font-size: 15px; max-width
 .rodape { padding-block: 32px; border-top: 1px solid var(--line); color: var(--fg-3); font-size: 13.5px; }
 .rodape .wrap { display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: space-between; }
 
+/* ── Brilho do hero ───────────────────────────────────── */
+.hero { position: relative; overflow: hidden; isolation: isolate; }
+.hero::before {
+  content: ""; position: absolute; z-index: -1; inset: -20% -10% auto auto; width: 70vw; height: 70vw; max-width: 900px; max-height: 900px;
+  background: radial-gradient(closest-side, rgba(255, 107, 53, 0.16), transparent 70%);
+  animation: flutua 14s ease-in-out infinite alternate;
+}
+.hero::after {
+  content: ""; position: absolute; z-index: -1; inset: auto auto -30% -15%; width: 60vw; height: 60vw; max-width: 760px; max-height: 760px;
+  background: radial-gradient(closest-side, rgba(59, 130, 246, 0.13), transparent 70%);
+  animation: flutua 18s ease-in-out infinite alternate-reverse;
+}
+@keyframes flutua { from { transform: translate(0, 0); } to { transform: translate(-6%, 8%); } }
+.novidade {
+  justify-self: start; display: inline-flex; align-items: center; gap: 8px; text-decoration: none;
+  font-size: 13px; color: var(--fg-2); padding: 5px 12px 5px 6px; border-radius: 999px;
+  background: var(--panel); border: 1px solid var(--line-2);
+}
+.novidade b { background: var(--accent); color: var(--accent-ink); font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 999px; letter-spacing: 0.04em; }
+.novidade:hover { border-color: var(--accent); color: var(--fg); }
+
+/* ── Faixa que corre ──────────────────────────────────── */
+.faixa { border-top: 1px solid var(--line); background: var(--bg-2); overflow: hidden; padding-block: 14px;
+  mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
+.faixa-trilho { display: flex; gap: 12px; width: max-content; animation: corre 60s linear infinite; }
+.faixa:hover .faixa-trilho { animation-play-state: paused; }
+.faixa span { flex-shrink: 0; font-size: 13.5px; color: var(--fg-2); padding: 6px 14px; border: 1px solid var(--line-2); border-radius: 999px; background: var(--panel); white-space: nowrap; }
+.faixa span::before { content: "✓"; color: var(--ok); font-weight: 700; margin-right: 7px; }
+@keyframes corre { to { transform: translateX(-50%); } }
+
+/* ── Números ──────────────────────────────────────────── */
+.numeros { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin-top: 28px; }
+.numeros div { background: linear-gradient(180deg, var(--panel), var(--bg-2)); border: 1px solid var(--line); border-radius: 14px; padding: 18px; display: grid; gap: 4px; }
+.numeros b { font-family: var(--f-display); font-size: clamp(2rem, 1.5rem + 1.6vw, 2.8rem); font-weight: 760; letter-spacing: -0.03em; line-height: 1; color: var(--fg); }
+.numeros b small { font-size: 0.5em; color: var(--accent-2); margin-left: 2px; }
+.numeros span { font-size: 13.5px; color: var(--fg-2); }
+@media (max-width: 760px) { .numeros { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+/* ── Vídeos de verdade ────────────────────────────────── */
+.filme { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.6fr); gap: clamp(18px, 3vw, 36px); align-items: start; }
+.filme-lista { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.filme-lista button {
+  width: 100%; text-align: left; cursor: pointer; background: transparent; border: 1px solid var(--line); border-radius: 12px;
+  padding: 12px 14px 14px; display: grid; gap: 3px; position: relative; overflow: hidden; transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+.filme-lista button:hover { border-color: var(--line-2); background: var(--panel); }
+.filme-lista .mono { font-size: 11px; color: var(--fg-3); letter-spacing: 0.08em; }
+.filme-lista b { font-size: 15px; font-weight: 620; }
+.filme-lista small { font-size: 13.5px; color: var(--fg-2); line-height: 1.45; display: none; }
+.filme-lista [aria-selected="true"] { background: var(--panel); border-color: var(--accent); }
+.filme-lista [aria-selected="true"] .mono { color: var(--accent-2); }
+.filme-lista [aria-selected="true"] small { display: block; }
+.filme-lista i { position: absolute; left: 0; bottom: 0; height: 3px; width: 0; background: var(--accent); }
+.filme-tela { position: relative; display: grid; place-items: center; min-height: 200px; }
+.filme-tela .janela { width: 100%; }
+.filme-tela video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; background: var(--bg-2); }
+.filme-fone { width: min(300px, 70%); border: 8px solid var(--fone-borda); border-radius: 36px; overflow: hidden; box-shadow: var(--sombra); background: var(--bg-2); }
+.filme-fone video { aspect-ratio: 1 / 2; }
+.filme-legenda { margin-top: 12px; font-size: 13px; color: var(--fg-3); }
+.filme-tela::before { content: ""; position: absolute; inset: 10% 5%; z-index: -1; background: radial-gradient(closest-side, rgba(255, 107, 53, 0.18), transparent); filter: blur(20px); }
+@media (max-width: 900px) {
+  .filme { grid-template-columns: minmax(0, 1fr); }
+  .filme-lista { grid-auto-flow: column; grid-auto-columns: minmax(170px, 1fr); overflow-x: auto; padding-bottom: 6px; order: 2; scroll-snap-type: x mandatory; }
+  .filme-lista li { scroll-snap-align: start; }
+  .filme-lista button { height: 100%; align-content: start; }
+  .filme-lista small { display: none !important; }
+}
+
+/* ── Atendimento: cartões com ícone ───────────────────── */
+.cartoes { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+@media (max-width: 1000px) { .cartoes { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .cartoes { grid-template-columns: minmax(0, 1fr); } }
+.cartao { position: relative; background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 20px; display: grid; gap: 8px; align-content: start; overflow: hidden; }
+.cartao p { color: var(--fg-2); font-size: 14px; }
+.ico { width: 40px; height: 40px; border-radius: 11px; display: grid; place-items: center; background: var(--accent-soft); color: var(--accent-2); margin-bottom: 4px; }
+.ico svg { width: 21px; height: 21px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.cartao .tag { position: absolute; top: 16px; right: 16px; font-family: var(--f-mono); font-size: 10px; letter-spacing: 0.08em; color: var(--ok); background: var(--ok-soft); padding: 2px 7px; border-radius: 999px; }
+
+/* Brilho que segue o mouse nos cartões */
+.cartao::after, .item::after {
+  content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; opacity: 0; transition: opacity 0.25s ease;
+  background: radial-gradient(320px circle at var(--mx, 50%) var(--my, 50%), rgba(255, 138, 92, 0.12), transparent 60%);
+}
+.item { position: relative; overflow: hidden; }
+.cartao:hover::after, .item:hover::after { opacity: 1; }
+.cartao, .item { transition: border-color 0.25s ease, transform 0.25s ease; }
+.cartao:hover, .item:hover { border-color: var(--line-2); transform: translateY(-2px); }
+
+/* ── Aparecer ao rolar ────────────────────────────────── */
+.js .revelar { opacity: 0; transform: translateY(22px); transition: opacity 0.7s ease, transform 0.7s cubic-bezier(.2, .7, .2, 1); transition-delay: var(--atraso, 0s); }
+.js .revelar.visto { opacity: 1; transform: none; }
+
 @media (prefers-reduced-motion: reduce) {
+  .js .revelar { opacity: 1; transform: none; }
+  .faixa-trilho { flex-wrap: wrap; width: auto; justify-content: center; }
+  .faixa .copia { display: none; }
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
 </style>
+<script>document.documentElement.classList.add('js');</script>
 
 <header class="topo">
   <div class="wrap">
@@ -437,7 +533,9 @@ details p { padding-bottom: 16px; color: var(--fg-2); font-size: 15px; max-width
       <span class="logo-nome">sistema<b>cell</b></span>
     </a>
     <nav class="menu" aria-label="Seções">
-      <a href="#demo">Ver funcionando</a>
+      <a href="#videos">Vídeos</a>
+      <a href="#demo">Experimente</a>
+      <a href="#atendimento">Atendimento</a>
       <a href="#modulos">Módulos</a>
       <a href="#dono">Para o dono</a>
       <a href="#conhecer">Antes de contratar</a>
@@ -452,12 +550,14 @@ details p { padding-bottom: 16px; color: var(--fg-2); font-size: 15px; max-width
   <section class="hero">
     <div class="wrap hero-grid">
       <div class="hero-texto">
+        <a class="novidade" href="#atendimento"><b>NOVO</b>Assinatura na tela, aprovação pelo link e seminovos</a>
         <p class="eyebrow">Gestão para assistência técnica de celular</p>
         <h1>Saiba o que acontece na sua assistência, <em>do aparelho recebido ao pagamento.</em></h1>
-        <p class="lead">Organize ordens de serviço, peças, vendas e caixa em um só sistema. Acompanhe cada etapa do reparo e tenha mais clareza sobre a rotina da sua loja.</p>
+        <p class="lead">Ordens de serviço, peças, vendas, caixa e financeiro em um só sistema. Do checklist na entrada à assinatura na retirada, com o cliente acompanhando o conserto pelo celular.</p>
         <div class="ctas">
           <a class="btn btn-pri" data-contato hidden href="#contato">Agendar demonstração</a>
-          <a class="btn btn-sec" href="#demo">Ver como funciona</a>
+          <a class="btn btn-pri" href="#videos" data-sem-contato>▶ Ver o sistema em vídeo</a>
+          <a class="btn btn-sec" href="#demo">Experimentar as telas</a>
         </div>
         <p class="muted" data-contato hidden style="font-size:14px;margin-top:-8px">Uma conversa de 15 minutos para conhecer o sistema e tirar suas dúvidas.</p>
         <ul class="hero-fatos">
@@ -520,6 +620,14 @@ Aberta por Ana<time>14:12</time></div>
     </div>
   </section>
 
+  <!-- ── Faixa de funções ── -->
+  <div class="faixa" aria-label="Algumas funções do sistema">
+    <div class="faixa-trilho">
+      <span>Checklist de entrada</span><span>Senha do aparelho cifrada</span><span>Aprovação do orçamento pelo link</span><span>WhatsApp por etapa</span><span>Assinatura na tela</span><span>Via térmica com QR</span><span>Leitor de código de barras</span><span>Devolução e troca</span><span>Aparelho esquecido</span><span>Avaliação e Google</span><span>Garantia com o fornecedor</span><span>Seminovos</span><span>Metas do mês</span><span>Contas a pagar e receber</span><span>Caixa às cegas</span><span>Backup toda noite</span>
+      <span class="copia" aria-hidden="true">Checklist de entrada</span><span class="copia" aria-hidden="true">Senha do aparelho cifrada</span><span class="copia" aria-hidden="true">Aprovação do orçamento pelo link</span><span class="copia" aria-hidden="true">WhatsApp por etapa</span><span class="copia" aria-hidden="true">Assinatura na tela</span><span class="copia" aria-hidden="true">Via térmica com QR</span><span class="copia" aria-hidden="true">Leitor de código de barras</span><span class="copia" aria-hidden="true">Devolução e troca</span><span class="copia" aria-hidden="true">Aparelho esquecido</span><span class="copia" aria-hidden="true">Avaliação e Google</span><span class="copia" aria-hidden="true">Garantia com o fornecedor</span><span class="copia" aria-hidden="true">Seminovos</span><span class="copia" aria-hidden="true">Metas do mês</span><span class="copia" aria-hidden="true">Contas a pagar e receber</span><span class="copia" aria-hidden="true">Caixa às cegas</span><span class="copia" aria-hidden="true">Backup toda noite</span>
+    </div>
+  </div>
+
   <!-- ── Fatos ── -->
   <section class="secao" id="rotina">
     <div class="wrap">
@@ -534,12 +642,59 @@ Aberta por Ana<time>14:12</time></div>
         <div class="item"><span class="mono">CAIXA E RELATÓRIOS</span><h3>Como foi o movimento da loja?</h3><p>Vendas, consertos entregues, caixa do dia com conferência e relatórios do mês num só lugar.</p></div>
       </div>
       <ol class="jornada">
-        <li><b>Receber o aparelho</b>Abre a OS com aparelho, defeito e acessórios.</li>
-        <li><b>Acompanhar a OS</b>Move de etapa no quadro; o cliente pode acompanhar por um link.</li>
+        <li><b>Receber o aparelho</b>OS com checklist de 17 itens, senha guardada cifrada e assinatura do cliente.</li>
+        <li><b>Aprovar o orçamento</b>O cliente aprova ou recusa pelo link, no celular dele.</li>
         <li><b>Vincular a peça</b>A peça usada sai do estoque e entra no valor do conserto.</li>
-        <li><b>Registrar o recebimento</b>Pagamento parcial ou total, com troco.</li>
-        <li><b>Consultar a operação</b>Caixa, relatórios e histórico de cada OS.</li>
+        <li><b>Entregar e receber</b>Pagamento parcial ou total, assinatura na retirada e convite para avaliar.</li>
+        <li><b>Ver o mês</b>Caixa, DRE, metas e o comparativo com o mês passado.</li>
       </ol>
+      <div class="numeros" aria-label="O sistema em números">
+        <div><b data-conta="17">17</b><span>itens no checklist de entrada</span></div>
+        <div><b data-conta="23">23</b><span>módulos, do balcão ao financeiro</span></div>
+        <div><b data-conta="90">90</b><span>dias de garantia controlados por OS</span></div>
+        <div><b>0</b><span>programas para instalar</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Vídeos ── -->
+  <section class="secao" id="videos">
+    <div class="wrap">
+      <div class="secao-cab">
+        <p class="eyebrow">Veja de verdade</p>
+        <h2>O sistema funcionando, sem montagem.</h2>
+        <p class="lead">Gravações das telas reais, numa loja de demonstração com dados fictícios. Escolha o que quer ver.</p>
+      </div>
+      <div class="filme">
+        <ul class="filme-lista" role="tablist" aria-label="Vídeos do sistema">
+          <li><button role="tab" type="button" data-video="quadro" aria-selected="true"><span class="mono">01 · CONSERTOS</span><b>Quadro e checklist de entrada</b><small>Cada aparelho numa etapa. Na entrada, o checklist marca o que funciona e o que já veio com defeito.</small><i></i></button></li>
+          <li><button role="tab" type="button" data-video="pdv" aria-selected="false" tabindex="-1"><span class="mono">02 · PDV</span><b>Venda com leitor de código de barras</b><small>Bipou, entrou no carrinho. Dinheiro com troco calculado e cupom na hora.</small><i></i></button></li>
+          <li><button role="tab" type="button" data-video="cliente" data-fone aria-selected="false" tabindex="-1"><span class="mono">03 · CLIENTE</span><b>Aprovação do orçamento pelo celular</b><small>O cliente abre o link da OS, vê a situação e aprova sem precisar ligar. A OS anda sozinha no quadro.</small><i></i></button></li>
+          <li><button role="tab" type="button" data-video="assinatura" aria-selected="false" tabindex="-1"><span class="mono">04 · RETIRADA</span><b>Assinatura do cliente na tela</b><small>Com o dedo, a caneta ou o mouse. Fica guardada com a declaração exata e sai na via impressa.</small><i></i></button></li>
+          <li><button role="tab" type="button" data-video="painel" aria-selected="false" tabindex="-1"><span class="mono">05 · DONO</span><b>Painel e meta do mês</b><small>Quanto entrou hoje, quanto falta para a meta e o comparativo com o mês passado até o mesmo dia.</small><i></i></button></li>
+          <li><button role="tab" type="button" data-video="seminovos" aria-selected="false" tabindex="-1"><span class="mono">06 · SEMINOVOS</span><b>Compra e revenda de usado</b><small>IMEI conferido, vendedor identificado, revisão e preço. Depois, vende pelo PDV como qualquer produto.</small><i></i></button></li>
+        </ul>
+        <div>
+          <div class="filme-tela" id="filme-tela">
+            <div class="janela" id="filme-janela">
+              <div class="janela-barra">
+                <span class="bolinhas" aria-hidden="true"><i></i><i></i><i></i></span>
+                <span class="janela-titulo" id="filme-titulo">Sistema Cell · Consertos</span>
+                <span class="etiqueta">gravação real</span>
+              </div>
+              <video id="filme-video" muted playsinline preload="none" poster="midia/quadro.jpg" aria-label="Vídeo: quadro de consertos e checklist de entrada">
+                <source src="midia/quadro.mp4" type="video/mp4">
+              </video>
+            </div>
+            <div class="filme-fone" id="filme-fone" hidden>
+              <video id="filme-video-fone" muted playsinline preload="none" poster="midia/cliente.jpg" aria-label="Vídeo: o cliente aprova o orçamento pelo celular">
+                <source src="midia/cliente.mp4" type="video/mp4">
+              </video>
+            </div>
+          </div>
+          <p class="filme-legenda">Vídeos sem som. Loja de demonstração com nomes e números fictícios.</p>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -547,7 +702,7 @@ Aberta por Ana<time>14:12</time></div>
   <section class="secao" id="demo">
     <div class="wrap">
       <div class="secao-cab">
-        <p class="eyebrow">Veja funcionando</p>
+        <p class="eyebrow">Experimente aqui</p>
         <h2>Uma amostra ilustrativa das telas. Pode clicar.</h2>
         <p class="lead">Arraste uma OS, faça uma venda com troco, feche o caixa às cegas e registre as horas da equipe. Telas ilustrativas, montadas para esta página com dados fictícios.</p>
       </div>
@@ -701,6 +856,27 @@ Aberta por Ana<time>14:12</time></div>
     </div>
   </section>
 
+  <!-- ── Atendimento ── -->
+  <section class="secao" id="atendimento">
+    <div class="wrap">
+      <div class="secao-cab">
+        <p class="eyebrow">Atendimento ao cliente</p>
+        <h2>Menos discussão no balcão, mais cliente voltando.</h2>
+        <p class="lead">O que fica combinado na entrada fica registrado. O cliente sabe em que pé está o conserto sem precisar ligar.</p>
+      </div>
+      <div class="cartoes">
+        <div class="cartao"><span class="ico"><svg viewBox="0 0 24 24"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"/></svg></span><h3>Checklist de entrada</h3><p>17 itens com OK, defeito ou não testado. O risco que já veio no aparelho não vira culpa da loja.</p></div>
+        <div class="cartao"><span class="ico"><svg viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></span><h3>Senha do aparelho</h3><p>Senha, PIN ou padrão guardados cifrados. Quem viu fica registrado, e ela se apaga na entrega.</p></div>
+        <div class="cartao"><span class="ico"><svg viewBox="0 0 24 24"><path d="M3 17c3-6 5-6 7-2s4 4 7-3"/><path d="M3 21h18"/></svg></span><h3>Assinatura na tela</h3><p>Na entrada e na retirada, com o dedo ou a caneta. Sai na via impressa e não se apaga.</p></div>
+        <div class="cartao"><span class="ico"><svg viewBox="0 0 24 24"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg></span><h3>Link de acompanhamento</h3><p>O cliente vê a etapa, a previsão e o valor, e aprova ou recusa o orçamento ali mesmo.</p></div>
+        <div class="cartao"><span class="ico"><svg viewBox="0 0 24 24"><path d="M21 12a9 9 0 0 1-13.5 7.8L3 21l1.2-4.5A9 9 0 1 1 21 12z"/></svg></span><h3>WhatsApp por etapa</h3><p>Uma mensagem pronta para cada etapa, com o link da OS, enviada pelo WhatsApp da loja.</p></div>
+        <div class="cartao"><span class="ico"><svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 7h8M8 11h8M8 15h3"/><rect x="13" y="14" width="4" height="4"/></svg></span><h3>Via térmica com QR</h3><p>Impressora de 80 ou 58 mm: via do cliente e da loja, com o QR do link de acompanhamento.</p></div>
+        <div class="cartao"><span class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><h3>Aparelho esquecido</h3><p>Pronto há 30, 60 ou 90 dias? O sistema lista e manda a cobrança de retirada pelo WhatsApp.</p></div>
+        <div class="cartao"><span class="ico"><svg viewBox="0 0 24 24"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg></span><h3>Avaliação e Google</h3><p>Depois da entrega, o cliente dá a nota pelo link e é convidado a avaliar a loja no Google. Nota baixa avisa você.</p></div>
+      </div>
+    </div>
+  </section>
+
   <!-- ── Módulos ── -->
   <section class="secao" id="modulos">
     <div class="wrap">
@@ -716,8 +892,10 @@ Aberta por Ana<time>14:12</time></div>
           <li><b>Garantia e reentrada</b>90 dias por padrão; a volta na garantia fica ligada à OS original.</li>
           <li><b>Peças na OS</b>A peça usada sai do estoque e o custo entra no resultado.</li>
           <li><b>Pagamento parcial</b>Sinal, restante, troco. O que ficou devendo aparece em "A receber".</li>
-          <li><b>OS impressa</b>Folha A4 com dados do aparelho, peças e termos de garantia.</li>
+          <li><b>OS impressa</b>Folha A4 ou via térmica, com peças, termos de garantia e QR.</li>
           <li><b>Histórico completo</b>Cada mudança de etapa com data, hora e quem mexeu.</li>
+          <li><b>Checklist e assinatura</b>O estado do aparelho na entrada e a assinatura do cliente, guardados.</li>
+          <li><b>Garantia com o fornecedor</b>Peça com defeito separada, enviada e resolvida: troca, crédito ou perda.</li>
         </ul>
       </div>
 
@@ -725,8 +903,10 @@ Aberta por Ana<time>14:12</time></div>
         <div class="modulo-nome"><span class="mono">V-2026-0318</span><h3>Vendas e PDV</h3></div>
         <ul>
           <li><b>PDV rápido</b>Busca, carrinho, desconto e cupom não fiscal.</li>
+          <li><b>Leitor de código de barras</b>Bipou, entrou no carrinho. Etiquetas com código impressas pelo sistema.</li>
           <li><b>Pagamento dividido</b>Pix, cartão e dinheiro na mesma venda, com troco calculado.</li>
-          <li><b>Cancelamento com estorno</b>Cancelou, os produtos voltam para o estoque.</li>
+          <li><b>Devolução e troca</b>Escolhe o que volta, se volta bom ou com defeito, e o acerto sai calculado.</li>
+          <li><b>Seminovos</b>Compra de usado com IMEI conferido e termo assinado, revisão e venda pelo PDV.</li>
           <li><b>Venda perdida</b>Cliente pediu e não tinha? Fica anotado, e vira o ranking de faltas.</li>
         </ul>
       </div>
@@ -745,7 +925,9 @@ Aberta por Ana<time>14:12</time></div>
         <div class="modulo-nome"><span class="mono">R$ 616,50</span><h3>Dinheiro</h3></div>
         <ul>
           <li><b>Caixa com conferência às cegas</b>Abertura, sangria, reforço e fechamento com diferença.</li>
-          <li><b>DRE do mês</b>Custo real de cada venda e de cada peça, sem conta de cabeça.</li>
+          <li><b>Contas a pagar e a receber</b>Aluguel, fornecedor, conta fixa todo mês. O que vence hoje aparece no painel.</li>
+          <li><b>DRE e resultado líquido</b>Custo real de cada venda e de cada peça, menos as despesas do mês.</li>
+          <li><b>Metas do mês</b>Da loja e de cada técnico, com quanto falta por dia e o comparativo com o mês passado.</li>
           <li><b>Faturamento e ticket médio</b>Por mês, por forma de pagamento e por cliente.</li>
           <li><b>Funil do reparo</b>Quantos orçamentos viram conserto e onde a OS empaca.</li>
           <li><b>Comissão de técnico</b>Percentual configurável sobre o que cada um entregou.</li>
@@ -759,7 +941,7 @@ Aberta por Ana<time>14:12</time></div>
           <li><b>Usuários com papéis</b>Administrador e operador; o operador não vê relatórios nem configurações.</li>
           <li><b>Registro de horas (controle interno)</b>Entrada, almoço e saída, com o mês de cada pessoa. Não é ponto eletrônico legal.</li>
           <li><b>Auditoria</b>Toda alteração registrada, inclusive o que foi tentado e recusado.</li>
-          <li><b>Backup completo</b>Uma cópia de todos os dados em um clique.</li>
+          <li><b>Backup toda noite</b>Cópia automática de todos os dados, com a restauração conferida. E um backup baixável quando quiser.</li>
         </ul>
       </div>
     </div>
@@ -778,6 +960,8 @@ Aberta por Ana<time>14:12</time></div>
         <div class="item"><span class="mono">TELEGRAM · 9H</span><h3>Resumo das OS paradas</h3><p>Toda manhã: quantas OS estão em cada etapa e quais estão paradas há mais de um dia. Também pelo Telegram, quando configurado.</p></div>
         <div class="item"><span class="mono">CAIXA · ÀS CEGAS</span><h3>Fechamento sem ajeitar a conta</h3><p>Quem fecha conta o dinheiro antes de ver o esperado. A diferença aparece como foi, e fica registrado quem fechou.</p></div>
         <div class="item"><span class="mono">AUDITORIA</span><h3>Quem fez o quê, e quando</h3><p>Cada alteração no sistema fica registrada com a pessoa, a data e a hora.</p></div>
+        <div class="item"><span class="mono">METAS · RITMO</span><h3>O mês vai bater?</h3><p>A meta da loja e de cada técnico, quanto falta por dia e onde o mês deveria estar hoje. Comparado com o mês passado até o mesmo dia.</p></div>
+        <div class="item"><span class="mono">FINANCEIRO</span><h3>As contas não escapam</h3><p>Contas a pagar e a receber com vencimento, e o painel avisa o que vence hoje. O resultado do mês já desconta as despesas.</p></div>
       </div>
     </div>
   </section>
@@ -794,7 +978,7 @@ Aberta por Ana<time>14:12</time></div>
         <div class="item"><span class="cifra">2 cliques</span><h3>não viram 2 vendas</h3><p>Travas contra clique duplo: a venda não duplica, o estoque não fica negativo, o caixa não abre duas vezes.</p></div>
         <div class="item"><span class="cifra">15 min</span><h3>de olho no sistema</h3><p>No horário da loja, um vigia independente confere se o sistema está no ar e avisa quando cai e quando volta.</p></div>
         <div class="item"><span class="cifra">2 h</span><h3>de sessão sem uso</h3><p>Computador esquecido aberto sai sozinho. Funcionário novo entra com senha provisória e troca no primeiro acesso.</p></div>
-        <div class="item"><span class="cifra">1 clique</span><h3>para o backup completo</h3><p>Todos os dados da loja num arquivo, para guardar fora do sistema quando quiser.</p></div>
+        <div class="item"><span class="cifra">Toda noite</span><h3>backup automático</h3><p>Cópia de todos os dados da loja, guardada fora do sistema e restaurada num banco de teste para conferir que funciona.</p></div>
         <div class="item"><span class="cifra">HTTPS</span><h3>conexão criptografada</h3><p>Do navegador ao banco de dados, com o acesso de cada pessoa registrado.</p></div>
       </div>
     </div>
@@ -828,14 +1012,16 @@ Aberta por Ana<time>14:12</time></div>
         <div class="item">
           <span class="mono">O QUE O SISTEMA FAZ HOJE</span>
           <ul class="lista-check">
-            <li>Ordens de serviço por etapas, com histórico, garantia e impressão</li>
-            <li>Peças vinculadas à OS e controle de estoque</li>
+            <li>Ordens de serviço por etapas, com checklist, histórico, garantia e impressão A4 ou térmica</li>
+            <li>Senha do aparelho cifrada e assinatura do cliente na tela</li>
+            <li>Peças vinculadas à OS, estoque, código de barras e garantia com o fornecedor</li>
             <li>Pagamentos parciais e em mais de uma forma na OS</li>
-            <li>PDV, caixa e relatórios</li>
+            <li>PDV, devolução e troca, caixa, contas a pagar e a receber, relatórios e metas</li>
+            <li>Compra e revenda de seminovos</li>
             <li>Importação de produtos e clientes pela planilha padrão</li>
-            <li>Link para o cliente acompanhar o conserto</li>
-            <li>Mensagem pronta para enviar pelo WhatsApp da loja</li>
-            <li>Avisos no Telegram, quando configurados</li>
+            <li>Link para o cliente acompanhar e aprovar o orçamento, e avaliar a loja</li>
+            <li>Mensagem pronta por etapa para enviar pelo WhatsApp da loja</li>
+            <li>Avisos no Telegram, quando configurados, e backup automático toda noite</li>
           </ul>
         </div>
         <div class="item">
@@ -865,7 +1051,9 @@ Aberta por Ana<time>14:12</time></div>
         <details><summary>Funciona em computador simples?</summary><p>Sim. Em máquinas mais modestas, o sistema entra sozinho num modo leve: os efeitos param de animar e nada some da tela.</p></details>
         <details><summary>Emite nota fiscal?</summary><p>Ainda não. Hoje o sistema imprime a OS e o cupom não fiscal. A emissão de NFC-e e NFS-e está prevista.</p></details>
         <details><summary>Como acompanho a loja de longe?</summary><p>Pelo Telegram, depois de configurado: um aviso a cada OS aberta e um resumo às 9h das OS paradas. No sistema, a auditoria mostra o que a equipe fez.</p></details>
-        <details><summary>Meus dados ficam seguros?</summary><p>Ficam num banco de dados gerenciado na nuvem, com conexão criptografada. Você baixa um backup completo quando quiser, e cada acesso fica registrado.</p></details>
+        <details><summary>Meus dados ficam seguros?</summary><p>Ficam num banco de dados gerenciado na nuvem, com conexão criptografada. Toda noite sai um backup automático, guardado fora do sistema, e a restauração dele é conferida. Você também baixa um backup completo quando quiser, e cada acesso fica registrado.</p></details>
+        <details><summary>Serve para quem compra e vende seminovo?</summary><p>Sim. Na compra, o sistema exige IMEI válido, CPF e documento do vendedor e monta o termo de compra para assinar. Depois da revisão, o aparelho vira um produto e é vendido pelo PDV, com garantia ao cliente.</p></details>
+        <details><summary>Funciona com impressora térmica e leitor de código de barras?</summary><p>Sim. A OS sai em via térmica de 80 ou 58 mm, além da A4. O leitor USB funciona no PDV sem configurar nada, e o sistema imprime etiquetas com código de barras.</p></details>
         <details><summary>Dá para trazer meus produtos e clientes?</summary><p>Sim, pela planilha padrão (CSV), com a lista de erros de cada linha antes de gravar. Isso não é uma migração completa de outro sistema: bases mais complexas precisam ser avaliadas antes.</p></details>
         <details><summary>Manda WhatsApp para o cliente sozinho?</summary><p>Não. O sistema monta a mensagem com o link de acompanhamento da OS, e ela é enviada pelo WhatsApp da própria loja.</p></details>
         <details><summary>E se a internet da loja cair?</summary><p>O sistema precisa de internet. Se a conexão da loja cair, dá para continuar usando pelo roteador do celular até ela voltar.</p></details>
@@ -1313,7 +1501,8 @@ atualizarPonto();
   // Sem o número comercial, os botões e a seção de contato ficam escondidos:
   // nenhum botão sem destino.
   if (!numero) return;
-  const destino = `https://wa.me/${numero}?text=${encodeURIComponent(CONTATO.mensagem)}`;
+  document.querySelectorAll('[data-sem-contato]').forEach((el) => el.classList.replace('btn-pri', 'btn-sec'));
+  const destino =`https://wa.me/${numero}?text=${encodeURIComponent(CONTATO.mensagem)}`;
   document.querySelectorAll('[data-contato]').forEach((el) => {
     el.hidden = false;
     if (el.tagName === 'A') {
@@ -1335,6 +1524,127 @@ atualizarPonto();
     }
   });
 })();
+
+const semMovimento = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+// ── Vídeos: troca pela lista, toca quando aparece, passa para o próximo ao terminar ──
+(function videos() {
+  const botoes = [...document.querySelectorAll('.filme-lista button')];
+  const janela = $('#filme-janela');
+  const fone = $('#filme-fone');
+  const vJanela = $('#filme-video');
+  const vFone = $('#filme-video-fone');
+  const titulo = $('#filme-titulo');
+  const TITULOS = { quadro: 'Consertos', pdv: 'Vendas · PDV', cliente: 'Acompanhamento do cliente', assinatura: 'Consertos · assinatura', painel: 'Início · Metas', seminovos: 'Seminovos' };
+  let atual = 0;
+  let visivel = false;
+  let video = vJanela;
+
+  function tocar() {
+    if (!visivel || semMovimento) return;
+    const p = video.play();
+    if (p && p.catch) p.catch(() => {});
+  }
+  function progresso() {
+    const barra = botoes[atual].querySelector('i');
+    if (video.duration) barra.style.width = `${(video.currentTime / video.duration) * 100}%`;
+  }
+  function escolher(i, foco) {
+    botoes.forEach((b, j) => {
+      b.setAttribute('aria-selected', String(j === i));
+      b.tabIndex = j === i ? 0 : -1;
+      b.querySelector('i').style.width = '0';
+    });
+    atual = i;
+    const b = botoes[i];
+    const nome = b.dataset.video;
+    const noFone = 'fone' in b.dataset;
+    vJanela.pause(); vFone.pause();
+    janela.hidden = noFone; fone.hidden = !noFone;
+    video = noFone ? vFone : vJanela;
+    if (!noFone) {
+      titulo.textContent = `Sistema Cell · ${TITULOS[nome]}`;
+      if (!video.currentSrc.endsWith(`midia/${nome}.mp4`)) {
+        video.poster = `midia/${nome}.jpg`;
+        video.querySelector('source').src = `midia/${nome}.mp4`;
+        video.setAttribute('aria-label', `Vídeo: ${b.querySelector('b').textContent}`);
+        video.load();
+      }
+    }
+    video.currentTime = 0;
+    if (semMovimento) video.controls = true;
+    tocar();
+    if (foco) b.focus();
+    if (matchMedia('(max-width: 900px)').matches) b.scrollIntoView({ block: 'nearest', inline: 'center', behavior: semMovimento ? 'auto' : 'smooth' });
+  }
+  botoes.forEach((b, i) => {
+    b.addEventListener('click', () => escolher(i));
+    b.addEventListener('keydown', (e) => {
+      const passo = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.key];
+      if (!passo) return;
+      e.preventDefault();
+      escolher((i + passo + botoes.length) % botoes.length, true);
+    });
+  });
+  [vJanela, vFone].forEach((v) => {
+    v.addEventListener('timeupdate', progresso);
+    v.addEventListener('ended', () => { if (!semMovimento) setTimeout(() => escolher((atual + 1) % botoes.length), 600); });
+  });
+  if (semMovimento) { vJanela.controls = true; vFone.controls = true; }
+  new IntersectionObserver(([e]) => {
+    visivel = e.isIntersecting;
+    if (visivel) { if (video.preload === 'none') { vJanela.preload = 'auto'; vFone.preload = 'metadata'; } tocar(); } else video.pause();
+  }, { threshold: 0.35 }).observe($('#filme-tela'));
+})();
+
+// ── Aparecer ao rolar ──
+(function revelar() {
+  const alvos = document.querySelectorAll('.secao-cab, .grade-2 > *, .grade-3 > *, .cartoes > *, .modulo, .jornada li, .numeros > *, .filme, .demo-janela, .origem > *, .perguntas details');
+  if (semMovimento || !('IntersectionObserver' in window)) return;
+  const io = new IntersectionObserver((es) => es.forEach((e) => {
+    if (!e.isIntersecting) return;
+    const el = e.target;
+    el.classList.add('visto');
+    io.unobserve(el);
+    // depois de aparecer, devolve o elemento ao normal (o efeito de passar o mouse volta a valer)
+    setTimeout(() => { el.classList.remove('revelar', 'visto'); el.style.removeProperty('--atraso'); }, 1300);
+  }), { rootMargin: '0px 0px -8% 0px' });
+  alvos.forEach((el) => {
+    const irmaos = [...el.parentElement.children];
+    el.style.setProperty('--atraso', `${Math.min(irmaos.indexOf(el), 6) * 0.07}s`);
+    el.classList.add('revelar');
+    io.observe(el);
+  });
+})();
+
+// ── Números que sobem ──
+(function contar() {
+  const nums = document.querySelectorAll('[data-conta]');
+  if (semMovimento) return;
+  const io = new IntersectionObserver((es) => es.forEach((e) => {
+    if (!e.isIntersecting) return;
+    io.unobserve(e.target);
+    const fim = Number(e.target.dataset.conta);
+    const t0 = performance.now();
+    const passo = (t) => {
+      const k = Math.min((t - t0) / 1400, 1);
+      e.target.textContent = Math.round(fim * (1 - Math.pow(1 - k, 3)));
+      if (k < 1) requestAnimationFrame(passo);
+    };
+    e.target.textContent = '0';
+    requestAnimationFrame(passo);
+  }), { threshold: 0.6 });
+  nums.forEach((n) => io.observe(n));
+})();
+
+// ── Brilho que segue o mouse ──
+document.addEventListener('pointermove', (e) => {
+  const el = e.target.closest && e.target.closest('.cartao, .item');
+  if (!el) return;
+  const r = el.getBoundingClientRect();
+  el.style.setProperty('--mx', `${e.clientX - r.left}px`);
+  el.style.setProperty('--my', `${e.clientY - r.top}px`);
+}, { passive: true });
 </script>
 
 </html>
