@@ -397,7 +397,7 @@ svg.grafico { width: 100%; height: auto; display: block; }
 .plano { background: var(--panel); border: 1px solid var(--line-2); border-radius: 16px; padding: 24px; display: grid; gap: 16px; align-content: start; }
 .plano.destaque { border-color: var(--accent); box-shadow: 0 0 0 4px var(--accent-soft); }
 .plano-topo { display: flex; align-items: center; gap: 10px; }
-.plano-topo .selo { background: var(--accent-soft); color: var(--accent-2); margin-left: auto; }
+.plano-topo .selo { background: var(--accent-soft); color: var(--accent-2); margin-left: auto; white-space: nowrap; }
 .preco { display: flex; align-items: baseline; gap: 6px; }
 .preco b { font-family: var(--f-mono); font-size: 2.4rem; font-weight: 600; letter-spacing: -0.03em; }
 .preco span { color: var(--fg-3); }
@@ -418,7 +418,14 @@ details p { padding-bottom: 16px; color: var(--fg-2); font-size: 15px; max-width
 /* ── Contato ──────────────────────────────────────────── */
 .contato { background: var(--panel); border: 1px solid var(--line-2); border-radius: 20px; padding: clamp(24px, 4vw, 48px); display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 28px; align-items: center; }
 @media (max-width: 760px) { .contato { grid-template-columns: minmax(0, 1fr); } }
-.contato-acoes { display: grid; gap: 10px; justify-items: start; }
+.canais { display: grid; gap: 12px; }
+.canal { background: var(--bg-2); border: 1px solid var(--line-2); border-radius: 14px; padding: 18px; display: grid; gap: 8px; justify-items: start; }
+.canal[data-canal="demonstracao"] { border-color: var(--accent); box-shadow: 0 0 0 4px var(--accent-soft); }
+.canal .mono { font-size: 11.5px; color: var(--accent-2); letter-spacing: 0.08em; }
+.canal p { color: var(--fg-2); font-size: 14.5px; }
+.canal .btn { margin-top: 4px; }
+@media (max-width: 520px) { .esconde-cel { display: none; } }
+.canal-num { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
 .numero { font-family: var(--f-mono); font-size: 1.15rem; user-select: all; }
 
 .rodape { padding-block: 32px; border-top: 1px solid var(--line); color: var(--fg-3); font-size: 13.5px; }
@@ -512,6 +519,42 @@ details p { padding-bottom: 16px; color: var(--fg-2); font-size: 15px; max-width
 .cartao, .item { transition: border-color 0.25s ease, transform 0.25s ease; }
 .cartao:hover, .item:hover { border-color: var(--line-2); transform: translateY(-2px); }
 
+/* ── Natal (promoção até 31/12; o script tira tudo a partir de 1º/01) ── */
+.natal-faixa { position: relative; background: linear-gradient(90deg, #7a1020, #a3172b 50%, #7a1020); color: #fff; font-size: 14px; overflow: hidden; }
+.natal-faixa .wrap { display: flex; align-items: center; justify-content: center; gap: 8px 14px; flex-wrap: wrap; min-height: 46px; padding-block: 12px 8px; text-align: center; }
+.natal-faixa s { opacity: 0.75; }
+.natal-faixa b { font-weight: 700; }
+.natal-faixa a { color: #fff; font-weight: 600; text-underline-offset: 3px; white-space: nowrap; }
+.pisca { position: absolute; left: 0; right: 0; top: 0; height: 8px; display: flex; justify-content: space-around; pointer-events: none; }
+.pisca::before { content: ""; position: absolute; left: 0; right: 0; top: 2px; border-top: 1px solid rgba(255,255,255,0.28); }
+.pisca i { width: 6px; height: 8px; border-radius: 0 0 4px 4px; background: var(--c); box-shadow: 0 0 8px var(--c); animation: pisca 1.6s ease-in-out infinite; animation-delay: var(--d); }
+@keyframes pisca { 50% { opacity: 0.3; box-shadow: none; } }
+
+.natal { position: relative; overflow: hidden; background: radial-gradient(ellipse at 50% 0%, rgba(163, 23, 43, 0.22), transparent 60%), var(--bg); }
+.neve { position: absolute; inset: 0; pointer-events: none; }
+.neve i { position: absolute; top: -12px; left: var(--x); width: var(--t); height: var(--t); border-radius: 50%; background: #fff; opacity: 0.55; animation: neve var(--v) linear infinite; animation-delay: var(--d); }
+@keyframes neve { to { transform: translate(var(--s), 640px); opacity: 0; } }
+.natal .wrap { position: relative; }
+.natal-cab { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 24px; align-items: center; margin-bottom: clamp(28px, 4vw, 44px); }
+.natal-cab .secao-cab { margin-bottom: 0; }
+.noel { width: clamp(280px, 36vw, 460px); height: auto; overflow: visible; }
+.noel .brilho { animation: pisca 2s ease-in-out infinite; }
+.noel .brilho:nth-of-type(2n) { animation-delay: 0.6s; }
+.noel .brilho:nth-of-type(3n) { animation-delay: 1.2s; }
+.noel .sai-da-caixa { animation: flutua 3.2s ease-in-out infinite; }
+@keyframes flutua { 50% { transform: translateY(-6px); } }
+.noel .braco { transform-origin: 122px 140px; animation: entrega 3.2s ease-in-out infinite; }
+@keyframes entrega { 50% { transform: rotate(-3deg); } }
+@media (max-width: 760px) { .natal-cab { grid-template-columns: minmax(0, 1fr); } .noel { width: min(320px, 100%); justify-self: center; } }
+.natal .plano { position: relative; }
+.preco-de { color: var(--fg-3); font-size: 15px; }
+.preco-de s { font-family: var(--f-mono); }
+.preco small { color: var(--fg-2); font-size: 14px; }
+.economia { display: inline-flex; align-self: start; justify-self: start; gap: 6px; align-items: center; background: rgba(16, 185, 129, 0.14); color: var(--ok); border: 1px solid rgba(16, 185, 129, 0.35); padding: 6px 12px; border-radius: 999px; font-weight: 650; font-size: 14px; }
+.laco { position: absolute; top: -14px; right: 18px; font-size: 26px; line-height: 1; transform: rotate(8deg); }
+.natal-rodape { margin-top: 22px; display: flex; flex-wrap: wrap; gap: 12px 20px; align-items: center; }
+.contagem { font-family: var(--f-mono); color: var(--accent-2); font-size: 14px; }
+
 /* ── Aparecer ao rolar ────────────────────────────────── */
 .js .revelar { opacity: 0; transform: translateY(22px); transition: opacity 0.7s ease, transform 0.7s cubic-bezier(.2, .7, .2, 1); transition-delay: var(--atraso, 0s); }
 .js .revelar.visto { opacity: 1; transform: none; }
@@ -526,6 +569,14 @@ details p { padding-bottom: 16px; color: var(--fg-2); font-size: 15px; max-width
 </style>
 <script>document.documentElement.classList.add('js');</script>
 
+<div class="natal-faixa" data-natal>
+  <div class="pisca" aria-hidden="true" data-pisca></div>
+  <div class="wrap">
+    <span>🎄 <b>Promoção de Natal:</b> o Sistema Cell de <s>R$ 2.999,90</s> por <b>R$ 999,00</b> e 3 meses de manutenção grátis, até 31/12.</span>
+    <a href="#oferta">Ver a oferta</a>
+  </div>
+</div>
+
 <header class="topo">
   <div class="wrap">
     <a class="logo" href="#inicio" aria-label="Sistema Cell, início">
@@ -533,6 +584,7 @@ details p { padding-bottom: 16px; color: var(--fg-2); font-size: 15px; max-width
       <span class="logo-nome">sistema<b>cell</b></span>
     </a>
     <nav class="menu" aria-label="Seções">
+      <a href="#oferta" data-natal>🎄 Oferta</a>
       <a href="#videos">Vídeos</a>
       <a href="#demo">Experimente</a>
       <a href="#atendimento">Atendimento</a>
@@ -541,7 +593,7 @@ details p { padding-bottom: 16px; color: var(--fg-2); font-size: 15px; max-width
       <a href="#conhecer">Antes de contratar</a>
       <a href="#perguntas">Perguntas</a>
     </nav>
-    <a class="btn btn-pri btn-peq" data-contato hidden href="#contato">Agendar demonstração</a>
+    <a class="btn btn-pri btn-peq" data-contato hidden href="#contato" style="white-space:nowrap">Marcar<span class="esconde-cel"> uma</span> demonstração</a>
   </div>
 </header>
 
@@ -555,11 +607,11 @@ details p { padding-bottom: 16px; color: var(--fg-2); font-size: 15px; max-width
         <h1>Saiba o que acontece na sua assistência, <em>do aparelho recebido ao pagamento.</em></h1>
         <p class="lead">Ordens de serviço, peças, vendas, caixa e financeiro em um só sistema. Do checklist na entrada à assinatura na retirada, com o cliente acompanhando o conserto pelo celular.</p>
         <div class="ctas">
-          <a class="btn btn-pri" data-contato hidden href="#contato">Agendar demonstração</a>
+          <a class="btn btn-pri" data-contato hidden href="#contato">Marcar uma demonstração</a>
           <a class="btn btn-pri" href="#videos" data-sem-contato>▶ Ver o sistema em vídeo</a>
           <a class="btn btn-sec" href="#demo">Experimentar as telas</a>
         </div>
-        <p class="muted" data-contato hidden style="font-size:14px;margin-top:-8px">Uma conversa de 15 minutos para conhecer o sistema e tirar suas dúvidas.</p>
+        <p class="muted" data-contato hidden style="font-size:14px;margin-top:-8px">Quem mostra é o Elias, dono da CG CELL. Uns 15 minutos, sem compromisso.</p>
         <ul class="hero-fatos">
           <li>Sem instalar nada</li>
           <li>Funciona no navegador</li>
@@ -627,6 +679,159 @@ Aberta por Ana<time>14:12</time></div>
       <span class="copia" aria-hidden="true">Checklist de entrada</span><span class="copia" aria-hidden="true">Senha do aparelho cifrada</span><span class="copia" aria-hidden="true">Aprovação do orçamento pelo link</span><span class="copia" aria-hidden="true">WhatsApp por etapa</span><span class="copia" aria-hidden="true">Assinatura na tela</span><span class="copia" aria-hidden="true">Via térmica com QR</span><span class="copia" aria-hidden="true">Leitor de código de barras</span><span class="copia" aria-hidden="true">Devolução e troca</span><span class="copia" aria-hidden="true">Aparelho esquecido</span><span class="copia" aria-hidden="true">Avaliação e Google</span><span class="copia" aria-hidden="true">Garantia com o fornecedor</span><span class="copia" aria-hidden="true">Seminovos</span><span class="copia" aria-hidden="true">Metas do mês</span><span class="copia" aria-hidden="true">Contas a pagar e receber</span><span class="copia" aria-hidden="true">Caixa às cegas</span><span class="copia" aria-hidden="true">Backup toda noite</span>
     </div>
   </div>
+
+  <!-- ── Promoção de Natal (some sozinha a partir de 1º/01) ── -->
+  <section class="secao natal" id="oferta" data-natal>
+    <div class="neve" aria-hidden="true" data-neve></div>
+    <div class="wrap">
+      <div class="natal-cab">
+        <div class="secao-cab">
+          <p class="eyebrow">Promoção de Natal · até 31 de dezembro</p>
+          <h2>Presente de Natal para a sua assistência.</h2>
+          <p class="lead">Mais de R$ 2 mil de desconto na aquisição do sistema e os 3 primeiros meses de manutenção por nossa conta.</p>
+        </div>
+        <svg class="noel" viewBox="0 0 350 250" role="img" aria-label="Papai Noel entregando um presente aberto, e de dentro do presente sai o Sistema Cell">
+          <defs>
+            <radialGradient id="luz-presente" cx="50%" cy="60%" r="50%">
+              <stop offset="0" stop-color="#ffd166" stop-opacity="0.55"/>
+              <stop offset="1" stop-color="#ffd166" stop-opacity="0"/>
+            </radialGradient>
+            <linearGradient id="roupa" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#e0263f"/>
+              <stop offset="1" stop-color="#a3172b"/>
+            </linearGradient>
+          </defs>
+
+          <!-- Papai Noel -->
+          <ellipse cx="92" cy="240" rx="70" ry="7" fill="#000" opacity="0.25"/>
+          <ellipse cx="70" cy="232" rx="17" ry="8" fill="#1b1b1f"/>
+          <ellipse cx="114" cy="232" rx="17" ry="8" fill="#1b1b1f"/>
+          <rect x="62" y="206" width="16" height="22" fill="#8f1424"/>
+          <rect x="106" y="206" width="16" height="22" fill="#8f1424"/>
+          <path d="M44 150 Q40 120 62 112 L122 112 Q146 120 142 150 L146 206 Q92 222 38 206 Z" fill="url(#roupa)"/>
+          <rect x="86" y="114" width="14" height="96" fill="#f3f6fc"/>
+          <path d="M38 200 Q92 216 146 200 L147 212 Q92 228 37 212 Z" fill="#f3f6fc"/>
+          <rect x="41" y="168" width="104" height="13" fill="#1b1b1f"/>
+          <rect x="83" y="164" width="20" height="21" rx="3" fill="none" stroke="#ffd166" stroke-width="3.5"/>
+          <!-- braço solto -->
+          <path d="M48 124 Q24 150 34 182" fill="none" stroke="#c51d35" stroke-width="20" stroke-linecap="round"/>
+          <rect x="22" y="176" width="24" height="9" rx="4" fill="#f3f6fc"/>
+          <circle cx="34" cy="192" r="10" fill="#1f8a4c"/>
+          <!-- cabeça -->
+          <circle cx="93" cy="82" r="28" fill="#f6c9a8"/>
+          <path d="M63 84 Q60 120 76 134 Q93 150 110 134 Q126 120 123 84 Q112 102 93 102 Q74 102 63 84 Z" fill="#f3f6fc"/>
+          <circle cx="83" cy="78" r="2.8" fill="#1c0b03"/>
+          <circle cx="103" cy="78" r="2.8" fill="#1c0b03"/>
+          <path d="M80 72 Q83 69 86 72 M100 72 Q103 69 106 72" fill="none" stroke="#f3f6fc" stroke-width="3" stroke-linecap="round"/>
+          <circle cx="75" cy="89" r="5" fill="#f08a8a" opacity="0.7"/>
+          <circle cx="111" cy="89" r="5" fill="#f08a8a" opacity="0.7"/>
+          <ellipse cx="85" cy="99" rx="10" ry="5.5" fill="#fff"/>
+          <ellipse cx="101" cy="99" rx="10" ry="5.5" fill="#fff"/>
+          <circle cx="93" cy="92" r="5" fill="#e79a80"/>
+          <path d="M88 110 Q93 115 98 110" fill="none" stroke="#b5513f" stroke-width="2" stroke-linecap="round"/>
+          <!-- gorro -->
+          <path d="M64 66 Q66 30 98 28 Q128 26 142 52 Q146 62 140 70 L132 66 Q128 52 116 48 Q122 58 122 66 Z" fill="url(#roupa)"/>
+          <rect x="60" y="60" width="66" height="14" rx="7" fill="#f3f6fc"/>
+          <circle cx="140" cy="72" r="9" fill="#f3f6fc"/>
+
+          <!-- luz saindo do presente -->
+          <ellipse cx="240" cy="118" rx="82" ry="74" fill="url(#luz-presente)"/>
+
+          <!-- tampa aberta -->
+          <g transform="rotate(100 298 152)">
+            <rect x="178" y="138" width="120" height="16" rx="3" fill="#ff8a5c"/>
+            <rect x="232" y="138" width="12" height="16" fill="#ffd166"/>
+            <path d="M238 138 Q222 118 214 128 Q210 136 238 138 Q254 118 262 128 Q266 136 238 138 Z" fill="#ffd166" stroke="#e0b14e" stroke-width="1"/>
+          </g>
+          <!-- o sistema saindo de dentro do presente -->
+          <g class="sai-da-caixa">
+            <rect x="190" y="70" width="104" height="92" rx="9" fill="#0d1b3d" stroke="#ff6b35" stroke-width="2"/>
+            <rect x="190" y="70" width="104" height="17" rx="9" fill="#081430"/>
+            <rect x="190" y="80" width="104" height="7" fill="#081430"/>
+            <circle cx="200" cy="78.5" r="2.4" fill="#ff5f57"/>
+            <circle cx="208" cy="78.5" r="2.4" fill="#febc2e"/>
+            <circle cx="216" cy="78.5" r="2.4" fill="#28c840"/>
+            <text x="284" y="81.5" text-anchor="end" font-family="Geist, system-ui, sans-serif" font-size="8.5" font-weight="500" fill="#f3f6fc">sistema<tspan font-weight="800" fill="#ff6b35">cell</tspan></text>
+            <rect x="197" y="93" width="28" height="62" rx="4" fill="#081430"/>
+            <rect x="228" y="93" width="28" height="62" rx="4" fill="#081430"/>
+            <rect x="259" y="93" width="28" height="62" rx="4" fill="#081430"/>
+            <rect x="200" y="98" width="22" height="3" rx="1.5" fill="#7684a6"/>
+            <rect x="231" y="98" width="22" height="3" rx="1.5" fill="#4da3ff"/>
+            <rect x="262" y="98" width="22" height="3" rx="1.5" fill="#10b981"/>
+            <rect x="200" y="105" width="22" height="15" rx="3" fill="#112450" stroke="#ff6b35" stroke-width="1.2"/>
+            <rect x="200" y="123" width="22" height="15" rx="3" fill="#112450"/>
+            <rect x="231" y="105" width="22" height="15" rx="3" fill="#112450"/>
+            <rect x="231" y="123" width="22" height="15" rx="3" fill="#112450"/>
+            <rect x="262" y="105" width="22" height="15" rx="3" fill="#112450"/>
+            <rect x="203" y="109" width="12" height="2.5" rx="1" fill="#f3f6fc"/>
+            <rect x="203" y="114" width="16" height="2" rx="1" fill="#7684a6"/>
+            <rect x="203" y="127" width="14" height="2.5" rx="1" fill="#f3f6fc"/>
+            <rect x="234" y="109" width="14" height="2.5" rx="1" fill="#f3f6fc"/>
+            <rect x="234" y="127" width="10" height="2.5" rx="1" fill="#f3f6fc"/>
+            <rect x="265" y="109" width="13" height="2.5" rx="1" fill="#f3f6fc"/>
+            <rect x="265" y="114" width="16" height="2" rx="1" fill="#10b981"/>
+          </g>
+
+          <!-- caixa -->
+          <rect x="186" y="152" width="112" height="78" rx="4" fill="#ff6b35"/>
+          <rect x="186" y="152" width="112" height="10" fill="#e5582a"/>
+          <rect x="236" y="152" width="12" height="78" fill="#ffd166"/>
+          <rect x="186" y="186" width="112" height="10" fill="#ffd166" opacity="0.9"/>
+
+          <!-- braço entregando (por cima da caixa) -->
+          <g class="braco">
+            <path d="M126 130 Q160 150 186 176" fill="none" stroke="#c51d35" stroke-width="20" stroke-linecap="round"/>
+            <rect x="172" y="164" width="10" height="26" rx="4" fill="#f3f6fc" transform="rotate(-38 177 177)"/>
+            <ellipse cx="194" cy="186" rx="11" ry="9" fill="#1f8a4c"/>
+          </g>
+
+          <!-- brilhos -->
+          <path class="brilho" d="M182 58 l3 8 8 3 -8 3 -3 8 -3 -8 -8 -3 8 -3 Z" fill="#ffd166"/>
+          <path class="brilho" d="M168 40 l2.5 6 6 2.5 -6 2.5 -2.5 6 -2.5 -6 -6 -2.5 6 -2.5 Z" fill="#fff"/>
+          <path class="brilho" d="M276 40 l2 5 5 2 -5 2 -2 5 -2 -5 -5 -2 5 -2 Z" fill="#ffd166"/>
+          <path class="brilho" d="M160 96 l2 5 5 2 -5 2 -2 5 -2 -5 -5 -2 5 -2 Z" fill="#fff"/>
+          <path class="brilho" d="M232 34 l2.5 6 6 2.5 -6 2.5 -2.5 6 -2.5 -6 -6 -2.5 6 -2.5 Z" fill="#ff8a5c"/>
+        </svg>
+      </div>
+
+      <div class="planos">
+        <div class="plano destaque">
+          <span class="laco" aria-hidden="true">🎁</span>
+          <div class="plano-topo"><h3>Aquisição do sistema</h3><span class="selo">Pagamento único</span></div>
+          <div>
+            <p class="preco-de">De <s>R$ 2.999,90</s> por</p>
+            <p class="preco"><b>R$ 999,00</b></p>
+          </div>
+          <span class="economia">Mais de R$ 2 mil de desconto</span>
+          <ul>
+            <li>Todos os módulos: OS, peças, estoque, PDV, caixa, financeiro, relatórios e metas</li>
+            <li>Implantação, com a importação de produtos e clientes pela planilha padrão</li>
+            <li>Ajuda para colocar a equipe usando no balcão</li>
+          </ul>
+        </div>
+        <div class="plano">
+          <div class="plano-topo"><h3>Manutenção e sustentação</h3><span class="selo">3 meses grátis</span></div>
+          <div>
+            <p class="preco-de">Os 3 primeiros meses são grátis. Depois,</p>
+            <p class="preco"><b>R$ 99,90</b><small>/mês</small></p>
+          </div>
+          <ul>
+            <li>Sistema no ar, com servidor e banco de dados</li>
+            <li>Backup automático toda noite, com a restauração conferida</li>
+            <li>Atualizações e novidades do sistema</li>
+            <li>Suporte para tirar dúvidas</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="natal-rodape">
+        <a class="btn btn-pri" data-contato hidden href="#contato">Garantir o preço de Natal</a>
+        <a class="btn btn-sec" href="#videos" data-sem-contato>▶ Ver o sistema em vídeo</a>
+        <span class="contagem" data-contagem></span>
+      </div>
+      <p class="plano-nota">Valores para uma loja. Oferta válida para contratações fechadas até 31 de dezembro de 2026.</p>
+    </div>
+  </section>
 
   <!-- ── Fatos ── -->
   <section class="secao" id="rotina">
@@ -1047,6 +1252,7 @@ Aberta por Ana<time>14:12</time></div>
         <h2>O que as assistências costumam perguntar.</h2>
       </div>
       <div class="perguntas">
+        <details data-natal><summary>Quanto custa?</summary><p>Na promoção de Natal, até 31 de dezembro: R$ 999,00 na aquisição do sistema (em vez de R$ 2.999,90) e R$ 99,90 por mês de manutenção e sustentação, com os 3 primeiros meses grátis.</p></details>
         <details><summary>Preciso instalar alguma coisa?</summary><p>Não. O sistema roda no navegador do computador da loja. No celular, dá para consultar OS, vendas e relatórios.</p></details>
         <details><summary>Funciona em computador simples?</summary><p>Sim. Em máquinas mais modestas, o sistema entra sozinho num modo leve: os efeitos param de animar e nada some da tela.</p></details>
         <details><summary>Emite nota fiscal?</summary><p>Ainda não. Hoje o sistema imprime a OS e o cupom não fiscal. A emissão de NFC-e e NFS-e está prevista.</p></details>
@@ -1066,15 +1272,27 @@ Aberta por Ana<time>14:12</time></div>
     <div class="wrap">
       <div class="contato">
         <div style="display:grid;gap:14px">
-          <p class="eyebrow">Demonstração</p>
-          <h2>Agende uma demonstração.</h2>
-          <p class="lead">Uma conversa de 15 minutos para conhecer o sistema, contar como sua assistência trabalha e tirar suas dúvidas.</p>
+          <p class="eyebrow">Vamos conversar</p>
+          <h2>Quer ver funcionando na sua loja?</h2>
+          <p class="lead">Quem mostra o sistema é o Elias, dono da CG CELL, que usa o Sistema Cell todo dia no balcão. Você conta como a sua assistência trabalha, ele mostra na tela. Uns 15 minutos, sem compromisso.</p>
         </div>
-        <div class="contato-acoes" id="contato-acoes">
-          <a class="btn btn-pri" id="whats-link" data-contato href="#contato" target="_blank" rel="noopener">Agendar demonstração</a>
-          <span class="numero" id="whats-numero"></span>
-          <button class="btn btn-sec btn-peq" type="button" id="copiar">Copiar número</button>
-          <span class="muted" id="copiado" aria-live="polite" style="font-size:13px"></span>
+        <div class="canais">
+          <div class="canal" data-canal="demonstracao">
+            <span class="mono">DEMONSTRAÇÃO</span>
+            <h3>Marque um horário para ver funcionando</h3>
+            <p>Por chamada de vídeo ou compartilhando a tela, no horário que for bom para você.</p>
+            <a class="btn btn-pri" data-link href="#contato" target="_blank" rel="noopener">Chamar o responsável pela demonstração</a>
+            <div class="canal-num"><span class="numero" data-numero></span><button class="btn btn-sec btn-peq" type="button" data-copiar>Copiar</button></div>
+            <span class="muted" data-copiado aria-live="polite" style="font-size:13px"></span>
+          </div>
+          <div class="canal" data-canal="atendimento" hidden>
+            <span class="mono">DÚVIDA RÁPIDA</span>
+            <h3>Só quer perguntar uma coisa?</h3>
+            <p>Como funciona, implantação, o que o sistema faz ou não faz. Manda a pergunta que a gente responde.</p>
+            <a class="btn btn-sec" data-link href="#contato" target="_blank" rel="noopener">Mandar uma pergunta</a>
+            <div class="canal-num"><span class="numero" data-numero></span><button class="btn btn-sec btn-peq" type="button" data-copiar>Copiar</button></div>
+            <span class="muted" data-copiado aria-live="polite" style="font-size:13px"></span>
+          </div>
         </div>
       </div>
     </div>
@@ -1089,10 +1307,17 @@ Aberta por Ana<time>14:12</time></div>
 </footer>
 
 <script>
-// Contato comercial: preencha antes de publicar (só números, com 55 e DDD).
+// Contatos (só números, com 55 e DDD). Sem número, o botão daquele canal não aparece.
+// demonstracao: quem faz as demonstrações. atendimento: o número de dúvidas, quando existir.
 const CONTATO = {
-  whatsapp: '',
-  mensagem: 'Olá! Tenho uma assistência técnica e quero conhecer o Sistema Cell. Gostaria de agendar uma demonstração.',
+  demonstracao: {
+    whatsapp: '',
+    mensagem: 'Oi! Vi o site do Sistema Cell e queria ver ele funcionando. Tenho uma assistência e queria marcar uma demonstração.',
+  },
+  atendimento: {
+    whatsapp: '',
+    mensagem: 'Oi! Vi o site do Sistema Cell e fiquei com uma dúvida: ',
+  },
 };
 
 const brl = (v) => v.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
@@ -1494,38 +1719,76 @@ atualizarPonto();
 
 // ── Contato ──────────────────────────────────────────
 (function contato() {
-  const numero = CONTATO.whatsapp.replace(/\D/g, '');
-  const link = $('#whats-link');
-  const span = $('#whats-numero');
-  const copiar = $('#copiar');
-  // Sem o número comercial, os botões e a seção de contato ficam escondidos:
-  // nenhum botão sem destino.
-  if (!numero) return;
+  const destinos = {};
+  for (const [chave, c] of Object.entries(CONTATO)) {
+    const numero = c.whatsapp.replace(/\D/g, '');
+    const canal = document.querySelector(`[data-canal="${chave}"]`);
+    // Sem número, o canal fica escondido: nenhum botão sem destino.
+    if (!numero || !canal) continue;
+    destinos[chave] = `https://wa.me/${numero}?text=${encodeURIComponent(c.mensagem)}`;
+    canal.hidden = false;
+    canal.querySelector('[data-link]').href = destinos[chave];
+    const span = canal.querySelector('[data-numero]');
+    const local = numero.replace(/^55/, '');
+    span.textContent = local.length === 11 ? `(${local.slice(0, 2)}) ${local.slice(2, 7)}-${local.slice(7)}` : numero;
+    canal.querySelector('[data-copiar]').addEventListener('click', async () => {
+      const aviso = canal.querySelector('[data-copiado]');
+      try {
+        await navigator.clipboard.writeText(span.textContent);
+        aviso.textContent = 'Número copiado.';
+      } catch {
+        const r = document.createRange(); r.selectNodeContents(span);
+        const s = getSelection(); s.removeAllRanges(); s.addRange(r);
+        aviso.textContent = 'Número selecionado: use Ctrl+C.';
+      }
+    });
+  }
+  // Os botões do topo levam à seção de contato, que só aparece com a demonstração configurada.
+  if (!destinos.demonstracao) {
+    document.querySelectorAll('[data-canal="demonstracao"]').forEach((el) => { el.hidden = true; });
+    return;
+  }
   document.querySelectorAll('[data-sem-contato]').forEach((el) => el.classList.replace('btn-pri', 'btn-sec'));
-  const destino =`https://wa.me/${numero}?text=${encodeURIComponent(CONTATO.mensagem)}`;
-  document.querySelectorAll('[data-contato]').forEach((el) => {
-    el.hidden = false;
-    if (el.tagName === 'A') {
-      el.href = destino;
-      el.target = '_blank';
-      el.rel = 'noopener';
-    }
-  });
-  const local = numero.replace(/^55/, '');
-  span.textContent = local.length === 11 ? `(${local.slice(0, 2)}) ${local.slice(2, 7)}-${local.slice(7)}` : numero;
-  copiar.addEventListener('click', async () => {
-    try {
-      await navigator.clipboard.writeText(span.textContent);
-      $('#copiado').textContent = 'Número copiado.';
-    } catch {
-      const r = document.createRange(); r.selectNodeContents(span);
-      const s = getSelection(); s.removeAllRanges(); s.addRange(r);
-      $('#copiado').textContent = 'Número selecionado: use Ctrl+C.';
-    }
-  });
+  document.querySelectorAll('[data-contato]').forEach((el) => { el.hidden = false; });
 })();
 
 const semMovimento = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+// ── Natal: até o fim de 31/12 em Brasília; depois a oferta e os enfeites somem ──
+(function natal() {
+  const FIM = Date.parse('2027-01-01T00:00:00-03:00');
+  const agora = Date.now();
+  if (agora >= FIM) {
+    document.querySelectorAll('[data-natal]').forEach((el) => el.remove());
+    return;
+  }
+  const dias = Math.ceil((FIM - agora) / 86400000);
+  const contagem = document.querySelector('[data-contagem]');
+  if (contagem) contagem.textContent = dias <= 1 ? 'Último dia da oferta!' : `Faltam ${dias} dias para acabar`;
+
+  const cores = ['#ff4d4d', '#ffd166', '#3ddc84', '#4da3ff', '#ff6b35'];
+  const pisca = document.querySelector('[data-pisca]');
+  if (pisca) {
+    for (let i = 0; i < 28; i += 1) {
+      const l = document.createElement('i');
+      l.style.setProperty('--c', cores[i % cores.length]);
+      l.style.setProperty('--d', `${(i % 4) * 0.4}s`);
+      pisca.appendChild(l);
+    }
+  }
+  const neve = document.querySelector('[data-neve]');
+  if (neve && !semMovimento) {
+    for (let i = 0; i < 36; i += 1) {
+      const f = document.createElement('i');
+      f.style.setProperty('--x', `${Math.random() * 100}%`);
+      f.style.setProperty('--t', `${2 + Math.random() * 3}px`);
+      f.style.setProperty('--v', `${7 + Math.random() * 8}s`);
+      f.style.setProperty('--d', `${-Math.random() * 15}s`);
+      f.style.setProperty('--s', `${(Math.random() - 0.5) * 80}px`);
+      neve.appendChild(f);
+    }
+  }
+})();
 
 // ── Vídeos: troca pela lista, toca quando aparece, passa para o próximo ao terminar ──
 (function videos() {
